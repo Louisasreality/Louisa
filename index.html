@@ -3,13 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
+    <title>Louisa's Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet" />
     <style>
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
       :root {
         --pink-50:  #fff0f5;
         --pink-100: #ffe0ec;
@@ -22,339 +21,132 @@
         --text:     #5c3348;
         --muted:    #9d6e83;
       }
+      html, body { min-height: 100%; font-family: 'Quicksand', sans-serif; background-color: var(--cream); color: var(--text); }
 
-      html, body {
-        min-height: 100%;
-        font-family: 'Quicksand', sans-serif;
-        background-color: var(--cream);
-        color: var(--text);
-      }
-
-      /* ─── NAV ─── */
       nav {
-        position: sticky;
-        top: 0;
-        z-index: 100;
-        background: rgba(255,255,255,0.85);
-        backdrop-filter: blur(12px);
+        position: sticky; top: 0; z-index: 100;
+        background: rgba(255,255,255,0.85); backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--pink-100);
-        display: flex;
-        justify-content: center;
-        gap: 2.5rem;
-        padding: 1rem 1.5rem;
+        display: flex; justify-content: center; gap: 2.5rem; padding: 1rem 1.5rem;
       }
       nav a {
-        font-family: 'Quicksand', sans-serif;
-        font-weight: 500;
-        font-size: 0.95rem;
-        color: var(--muted);
-        text-decoration: none;
-        position: relative;
-        padding-bottom: 4px;
-        transition: color 0.2s;
+        font-family: 'Quicksand', sans-serif; font-weight: 500; font-size: 0.95rem;
+        color: var(--muted); text-decoration: none; position: relative; padding-bottom: 4px; transition: color 0.2s;
       }
       nav a::after {
-        content: '';
-        position: absolute;
-        bottom: 0; left: 0;
-        width: 0; height: 2px;
-        background: var(--pink-400);
-        border-radius: 2px;
-        transition: width 0.25s ease;
+        content: ''; position: absolute; bottom: 0; left: 0;
+        width: 0; height: 2px; background: var(--pink-400); border-radius: 2px; transition: width 0.25s ease;
       }
       nav a:hover { color: var(--pink-500); }
-      nav a:hover::after,
-      nav a.active::after { width: 100%; }
+      nav a:hover::after, nav a.active::after { width: 100%; }
       nav a.active { color: var(--pink-500); }
 
-      /* ─── PAGES ─── */
       .page { display: none; animation: fadeUp 0.5s ease both; }
       .page.active { display: block; }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
-      @keyframes fadeUp {
-        from { opacity: 0; transform: translateY(14px); }
-        to   { opacity: 1; transform: translateY(0); }
-      }
-
-      /* ─── HOME ─── */
+      /* HOME */
       #home {
-        min-height: calc(100vh - 57px);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 2rem 1rem;
-        position: relative;
-        overflow: hidden;
+        min-height: calc(100vh - 57px); display: flex; flex-direction: column;
+        align-items: center; justify-content: center; padding: 2rem 1rem; position: relative; overflow: hidden;
       }
-      .blob {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(60px);
-        pointer-events: none;
-        animation: pulse 5s ease-in-out infinite alternate;
-      }
+      .blob { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; animation: pulse 5s ease-in-out infinite alternate; }
       .blob-1 { width: 280px; height: 280px; background: #ffd6e7; top: 10%; left: 8%; opacity: 0.55; }
       .blob-2 { width: 320px; height: 320px; background: #ffb3cc; bottom: 10%; right: 8%; opacity: 0.45; animation-delay: 2s; }
-
-      @keyframes pulse {
-        from { transform: scale(1); }
-        to   { transform: scale(1.12); }
-      }
-
-      .bunny-wrap {
-        position: relative;
-        margin-bottom: 2.5rem;
-        animation: float 4s ease-in-out infinite;
-      }
-      @keyframes float {
-        0%, 100% { transform: translateY(0); }
-        50%       { transform: translateY(-12px); }
-      }
+      @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.12); } }
+      .bunny-wrap { position: relative; margin-bottom: 2.5rem; animation: float 4s ease-in-out infinite; }
+      @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
       .bunny-aura {
-        position: absolute;
-        inset: -28px;
-        border-radius: 50%;
+        position: absolute; inset: -28px; border-radius: 50%;
         background: radial-gradient(circle, rgba(244,114,182,0.40) 0%, rgba(255,182,193,0.22) 50%, transparent 72%);
-        filter: blur(18px);
-        animation: aura-pulse 3.5s ease-in-out infinite alternate;
+        filter: blur(18px); animation: aura-pulse 3.5s ease-in-out infinite alternate;
       }
-      @keyframes aura-pulse {
-        from { transform: scale(1);    opacity: 0.8; }
-        to   { transform: scale(1.12); opacity: 1;   }
-      }
-      .bunny-img {
-        width: 260px;
-        height: 260px;
-        object-fit: contain;
-        position: relative;
-        z-index: 1;
-        filter: drop-shadow(0 0 22px rgba(255,182,193,0.65));
-      }
+      @keyframes aura-pulse { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.12); opacity: 1; } }
+      .bunny-img { width: 260px; height: 260px; object-fit: contain; position: relative; z-index: 1; filter: drop-shadow(0 0 22px rgba(255,182,193,0.65)); }
       .home-content { text-align: center; position: relative; z-index: 1; }
-      .home-content h1 {
-        font-family: 'Playfair Display', serif;
-        font-size: clamp(2.2rem, 6vw, 3.8rem);
-        font-weight: 500;
-        color: var(--text);
-        margin-bottom: 0.75rem;
-      }
-      .home-content p {
-        color: var(--muted);
-        font-size: 1.05rem;
-        font-weight: 300;
-        max-width: 380px;
-        margin: 0 auto 2rem;
-        line-height: 1.7;
-      }
+      .home-content h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 500; color: var(--text); margin-bottom: 0.75rem; }
+      .home-content p { color: var(--muted); font-size: 1.05rem; font-weight: 300; max-width: 380px; margin: 0 auto 2rem; line-height: 1.7; }
       .btn-pill {
-        display: inline-block;
-        padding: 0.7rem 2.2rem;
-        border-radius: 9999px;
-        background: var(--pink-400);
-        color: #fff;
-        font-family: 'Quicksand', sans-serif;
-        font-weight: 500;
-        font-size: 0.95rem;
-        text-decoration: none;
-        border: none;
-        cursor: pointer;
-        box-shadow: 0 0 18px rgba(244,114,182,0.35);
-        transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+        display: inline-block; padding: 0.7rem 2.2rem; border-radius: 9999px; background: var(--pink-400);
+        color: #fff; font-family: 'Quicksand', sans-serif; font-weight: 500; font-size: 0.95rem;
+        text-decoration: none; border: none; cursor: pointer;
+        box-shadow: 0 0 18px rgba(244,114,182,0.35); transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
       }
-      .btn-pill:hover {
-        background: var(--pink-500);
-        box-shadow: 0 0 24px rgba(236,72,153,0.4);
-        transform: translateY(-2px);
-      }
+      .btn-pill:hover { background: var(--pink-500); box-shadow: 0 0 24px rgba(236,72,153,0.4); transform: translateY(-2px); }
 
-      /* ─── ABOUT ─── */
-      .page-inner {
-        max-width: 780px;
-        margin: 0 auto;
-        padding: 4rem 1.5rem;
-      }
+      /* SHARED */
+      .page-inner { max-width: 780px; margin: 0 auto; padding: 4rem 1.5rem; }
       .page-header { text-align: center; margin-bottom: 3rem; }
-      .page-header h1 {
-        font-family: 'Playfair Display', serif;
-        font-size: clamp(1.8rem, 4vw, 2.8rem);
-        font-weight: 500;
-        color: var(--text);
-        margin-bottom: 0.75rem;
-      }
-      .divider {
-        width: 48px; height: 4px;
-        background: var(--pink-300);
-        border-radius: 4px;
-        margin: 0 auto;
-      }
-      .about-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 3rem;
-        align-items: start;
-      }
-      @media (max-width: 600px) {
-        .about-grid { grid-template-columns: 1fr; }
-        nav { gap: 1.2rem; }
-      }
+      .page-header h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 500; color: var(--text); margin-bottom: 0.75rem; }
+      .page-header p { color: var(--muted); font-weight: 300; margin-top: 0.4rem; }
+      .divider { width: 48px; height: 4px; background: var(--pink-300); border-radius: 4px; margin: 0.8rem auto 0; }
+
+      /* ABOUT */
+      .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+      @media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } nav { gap: 1.2rem; } }
       .portrait-box {
-        aspect-ratio: 3/4;
-        border-radius: 1rem;
-        border: 8px solid #fff;
+        aspect-ratio: 3/4; border-radius: 1rem; border: 8px solid #fff;
         box-shadow: 0 8px 32px rgba(244,114,182,0.15);
         background: linear-gradient(135deg, var(--pink-100), #fff);
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        display: flex; align-items: center; justify-content: center;
       }
-      .portrait-box span {
-        font-family: 'Playfair Display', serif;
-        font-style: italic;
-        color: var(--pink-300);
-        font-size: 1.1rem;
-      }
+      .portrait-box span { font-family: 'Playfair Display', serif; font-style: italic; color: var(--pink-300); font-size: 1.1rem; }
       .about-text { color: var(--muted); line-height: 1.85; font-size: 0.97rem; }
       .about-text p + p { margin-top: 1.1rem; }
-      .about-text h3 {
-        font-family: 'Playfair Display', serif;
-        font-size: 1.25rem;
-        color: var(--text);
-        margin: 1.6rem 0 0.6rem;
-      }
+      .about-text .highlight { font-weight: 500; color: var(--text); }
+      .about-text h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--text); margin: 1.6rem 0 0.6rem; }
       .about-text ul { list-style: disc; padding-left: 1.4rem; }
       .about-text li { margin-bottom: 0.3rem; }
 
-      /* ─── MUSIC ─── */
-      .music-subtitle { color: var(--muted); font-weight: 300; margin-top: 0.4rem; }
-      .song-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2rem; }
-      .song-card {
-        display: flex;
-        align-items: center;
-        padding: 1rem 1.2rem;
-        background: rgba(255,255,255,0.7);
-        backdrop-filter: blur(8px);
-        border-radius: 0.875rem;
-        border: 1px solid var(--pink-100);
+      /* ANIME */
+      .anime-list { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+      .anime-card {
+        display: flex; align-items: flex-start; gap: 1.2rem;
+        padding: 1.4rem 1.4rem; background: rgba(255,255,255,0.7); backdrop-filter: blur(8px);
+        border-radius: 1.1rem; border: 1px solid var(--pink-100);
         transition: border-color 0.2s, transform 0.2s;
       }
-      .song-card:hover { border-color: var(--pink-300); transform: translateX(4px); }
-      .song-icon {
-        width: 46px; height: 46px;
-        border-radius: 50%;
-        background: var(--pink-100);
-        color: var(--pink-400);
-        font-family: 'Playfair Display', serif;
-        font-style: italic;
-        font-size: 1.2rem;
-        display: flex; align-items: center; justify-content: center;
-        margin-right: 1rem;
-        flex-shrink: 0;
+      .anime-card:hover { border-color: var(--pink-300); transform: translateX(4px); }
+      .anime-icon {
+        width: 52px; height: 52px; border-radius: 50%; background: var(--pink-100); color: var(--pink-400);
+        font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.3rem;
+        display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         transition: transform 0.2s;
       }
-      .song-card:hover .song-icon { transform: scale(1.08); }
-      .song-title { font-weight: 500; color: var(--text); font-size: 0.95rem; }
-      .song-artist { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
-      .song-mood {
-        margin-left: auto;
-        font-size: 0.75rem;
-        background: var(--pink-50);
-        color: var(--pink-500);
-        border: 1px solid var(--pink-100);
-        padding: 0.25rem 0.75rem;
-        border-radius: 9999px;
-        white-space: nowrap;
-      }
-      .moodboard {
-        margin-top: 2.5rem;
-        padding: 2rem;
-        background: rgba(255,240,245,0.6);
-        border-radius: 1.2rem;
-        border: 1px solid var(--pink-100);
-        text-align: center;
-      }
-      .moodboard h2 {
-        font-family: 'Playfair Display', serif;
-        font-size: 1.5rem;
-        color: var(--text);
-        margin-bottom: 0.6rem;
-      }
+      .anime-card:hover .anime-icon { transform: scale(1.08); }
+      .anime-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--text); }
+      .anime-tag { font-size: 0.73rem; background: var(--pink-50); color: var(--pink-500); border: 1px solid var(--pink-100); padding: 0.2rem 0.65rem; border-radius: 9999px; white-space: nowrap; }
+      .anime-desc { font-size: 0.87rem; color: var(--muted); margin-top: 0.4rem; line-height: 1.6; }
+      .anime-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.3rem; }
+      .moodboard { margin-top: 2.5rem; padding: 2rem; background: rgba(255,240,245,0.6); border-radius: 1.2rem; border: 1px solid var(--pink-100); text-align: center; }
+      .moodboard h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--text); margin-bottom: 0.6rem; }
       .moodboard p { color: var(--muted); font-size: 0.88rem; max-width: 380px; margin: 0 auto; line-height: 1.7; }
 
-      /* ─── CONTACT ─── */
-      .contact-card {
-        background: rgba(255,255,255,0.85);
-        backdrop-filter: blur(10px);
-        border-radius: 1.2rem;
-        border: 1px solid var(--pink-100);
-        padding: 2.2rem;
-        box-shadow: 0 4px 20px rgba(244,114,182,0.08);
-        margin-top: 2rem;
-      }
+      /* CONTACT */
+      .contact-card { background: rgba(255,255,255,0.85); backdrop-filter: blur(10px); border-radius: 1.2rem; border: 1px solid var(--pink-100); padding: 2.2rem; box-shadow: 0 4px 20px rgba(244,114,182,0.08); margin-top: 2rem; }
       .form-group { margin-bottom: 1.3rem; }
-      .form-group label {
-        display: block;
-        font-size: 0.88rem;
-        font-weight: 500;
-        color: var(--text);
-        margin-bottom: 0.4rem;
+      .form-group label { display: block; font-size: 0.88rem; font-weight: 500; color: var(--text); margin-bottom: 0.4rem; }
+      .form-group input, .form-group textarea {
+        width: 100%; padding: 0.65rem 0.9rem; border: 1px solid var(--pink-200); border-radius: 0.6rem;
+        font-family: 'Quicksand', sans-serif; font-size: 0.93rem; color: var(--text);
+        background: rgba(255,255,255,0.6); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
       }
-      .form-group input,
-      .form-group textarea {
-        width: 100%;
-        padding: 0.65rem 0.9rem;
-        border: 1px solid var(--pink-200);
-        border-radius: 0.6rem;
-        font-family: 'Quicksand', sans-serif;
-        font-size: 0.93rem;
-        color: var(--text);
-        background: rgba(255,255,255,0.6);
-        outline: none;
-        transition: border-color 0.2s, box-shadow 0.2s;
-      }
-      .form-group input:focus,
-      .form-group textarea:focus {
-        border-color: var(--pink-300);
-        box-shadow: 0 0 0 3px rgba(244,114,182,0.15);
-      }
+      .form-group input:focus, .form-group textarea:focus { border-color: var(--pink-300); box-shadow: 0 0 0 3px rgba(244,114,182,0.15); }
       .form-group textarea { resize: none; height: 120px; }
       .btn-submit {
-        width: 100%;
-        padding: 0.75rem;
-        border-radius: 9999px;
-        border: none;
-        background: var(--pink-400);
-        color: #fff;
-        font-family: 'Quicksand', sans-serif;
-        font-weight: 600;
-        font-size: 0.95rem;
-        cursor: pointer;
-        transition: background 0.2s, transform 0.15s;
+        width: 100%; padding: 0.75rem; border-radius: 9999px; border: none;
+        background: var(--pink-400); color: #fff; font-family: 'Quicksand', sans-serif;
+        font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: background 0.2s, transform 0.15s;
       }
       .btn-submit:hover { background: var(--pink-500); transform: translateY(-1px); }
       .social-links { display: flex; justify-content: center; gap: 2rem; margin-top: 2.5rem; }
-      .social-links a {
-        color: var(--muted);
-        text-decoration: none;
-        font-size: 0.88rem;
-        transition: color 0.2s;
-      }
+      .social-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
       .social-links a:hover { color: var(--pink-500); }
       .toast {
-        position: fixed;
-        bottom: 2rem;
-        left: 50%;
-        transform: translateX(-50%) translateY(80px);
-        background: #fff;
-        border: 1px solid var(--pink-200);
-        border-radius: 0.8rem;
-        padding: 0.9rem 1.5rem;
-        box-shadow: 0 8px 28px rgba(244,114,182,0.2);
-        text-align: center;
-        font-size: 0.9rem;
-        color: var(--text);
-        transition: transform 0.35s ease;
-        z-index: 999;
+        position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px);
+        background: #fff; border: 1px solid var(--pink-200); border-radius: 0.8rem;
+        padding: 0.9rem 1.5rem; box-shadow: 0 8px 28px rgba(244,114,182,0.2);
+        text-align: center; font-size: 0.9rem; color: var(--text); transition: transform 0.35s ease; z-index: 999;
       }
       .toast.show { transform: translateX(-50%) translateY(0); }
       .toast strong { display: block; font-weight: 600; margin-bottom: 2px; }
@@ -365,7 +157,7 @@
     <nav>
       <a href="#" class="active" data-page="home">Home</a>
       <a href="#" data-page="about">About Me</a>
-      <a href="#" data-page="music">Music</a>
+      <a href="#" data-page="anime">Anime</a>
       <a href="#" data-page="contact">Contact</a>
     </nav>
 
@@ -394,14 +186,16 @@
         <div class="about-grid">
           <div class="portrait-box"><span>self portrait</span></div>
           <div class="about-text">
-            <p>Hi there, I'm so glad you found your way here. This space is a little collection of everything that makes my heart feel full.</p>
-            <p>I spend most of my days surrounded by soft blankets, sipping on floral teas, and collecting small, beautiful things that bring me joy — like Sonny Angels, vintage ribbons, and delicate stationery.</p>
-            <p>My aesthetic is somewhere between a sunny spring morning and a cozy bedroom lit only by fairy lights. I believe in romanticizing the everyday, finding magic in the mundane, and wearing pink no matter the season.</p>
+            <p>Hi, I'm <span class="highlight">Louisa</span> — 16 years old and so glad you found your way here. This little corner of the internet is a collection of everything that makes my heart feel full.</p>
+            <p>I was born on <span class="highlight">November 23rd</span>, which I think perfectly explains why I love cozy things — blankets, warm drinks, and soft afternoons.</p>
+            <p>Speaking of warm drinks, I am absolutely obsessed with matcha. Yes, I know — not everyone gets it. People always have opinions about it, but honestly? It's earthy, it's calming, and I will never stop. The matcha girlies understand.</p>
+            <p>My aesthetic lives somewhere between a sunny spring morning and a bedroom lit only by fairy lights. I collect Sonny Angels, press flowers, and tie ribbons on anything that will let me.</p>
             <h3>Current loves:</h3>
             <ul>
-              <li>Matcha lattes with honey</li>
+              <li>Matcha (judge me, I dare you)</li>
+              <li>Sonny Angel figurines</li>
               <li>Pressed flowers</li>
-              <li>Overcast afternoons</li>
+              <li>Overcast November afternoons</li>
               <li>Ribbons tied on everything</li>
             </ul>
           </div>
@@ -409,25 +203,49 @@
       </div>
     </section>
 
-    <!-- MUSIC -->
-    <section id="music" class="page">
+    <!-- ANIME -->
+    <section id="anime" class="page">
       <div class="page-inner">
         <div class="page-header">
-          <h1>Current Rotation</h1>
-          <p class="music-subtitle">Songs that sound like the color pink.</p>
-          <div class="divider" style="margin-top:0.8rem"></div>
+          <h1>My Favorite Anime</h1>
+          <p>The shows that live in my heart permanently.</p>
+          <div class="divider"></div>
         </div>
-        <div class="song-list">
-          <div class="song-card"><div class="song-icon">m</div><div><div class="song-title">Strawberry Blond</div><div class="song-artist">Mitski</div></div><div class="song-mood">picnic in the park</div></div>
-          <div class="song-card"><div class="song-icon">m</div><div><div class="song-title">Lover</div><div class="song-artist">Taylor Swift</div></div><div class="song-mood">fairy lights</div></div>
-          <div class="song-card"><div class="song-icon">m</div><div><div class="song-title">Sunday Kind of Love</div><div class="song-artist">Kacey Musgraves</div></div><div class="song-mood">lazy mornings</div></div>
-          <div class="song-card"><div class="song-icon">m</div><div><div class="song-title">Moon Song</div><div class="song-artist">Phoebe Bridgers</div></div><div class="song-mood">late night thoughts</div></div>
-          <div class="song-card"><div class="song-icon">m</div><div><div class="song-title">We Fell in Love in October</div><div class="song-artist">girl in red</div></div><div class="song-mood">crisp air</div></div>
-          <div class="song-card"><div class="song-icon">m</div><div><div class="song-title">Sofia</div><div class="song-artist">Clairo</div></div><div class="song-mood">dancing in the bedroom</div></div>
+        <div class="anime-list">
+          <div class="anime-card">
+            <div class="anime-icon">V</div>
+            <div>
+              <div class="anime-header">
+                <span class="anime-title">Vinland Saga</span>
+                <span class="anime-tag">revenge &amp; redemption</span>
+              </div>
+              <p class="anime-desc">A story about war, loss, and what it truly means to be strong. Thorfinn lives rent-free in my head.</p>
+            </div>
+          </div>
+          <div class="anime-card">
+            <div class="anime-icon">B</div>
+            <div>
+              <div class="anime-header">
+                <span class="anime-title">Bleach</span>
+                <span class="anime-tag">soul reapers &amp; chaos</span>
+              </div>
+              <p class="anime-desc">The vibes, the fights, the characters — Bleach is iconic and I will not hear otherwise. Ichigo era forever.</p>
+            </div>
+          </div>
+          <div class="anime-card">
+            <div class="anime-icon">N</div>
+            <div>
+              <div class="anime-header">
+                <span class="anime-title">Nana</span>
+                <span class="anime-tag">love &amp; heartbreak</span>
+              </div>
+              <p class="anime-desc">The most real, gut-wrenching anime about friendship and growing up. Nana Osaki is everything.</p>
+            </div>
+          </div>
         </div>
         <div class="moodboard">
-          <h2>Moodboard</h2>
-          <p>Soft vocals, acoustic guitars, synth-pop dreams, and lyrics that feel like a warm hug.</p>
+          <h2>Why Anime?</h2>
+          <p>Anime tells stories no other medium quite can — raw emotion, stunning art, and characters who feel like old friends. These three are my forever favorites.</p>
         </div>
       </div>
     </section>
@@ -437,8 +255,8 @@
       <div class="page-inner" style="max-width:520px">
         <div class="page-header">
           <h1>Say Hello</h1>
-          <p class="music-subtitle">Leave a little note if you'd like.</p>
-          <div class="divider" style="margin-top:0.8rem"></div>
+          <p>Leave a little note if you'd like.</p>
+          <div class="divider"></div>
         </div>
         <div class="contact-card">
           <form id="contact-form">
@@ -480,12 +298,11 @@
         const target = document.getElementById(id);
         if (target) {
           target.classList.add('active');
-          // re-trigger animation
           target.style.animation = 'none';
           target.offsetHeight;
           target.style.animation = '';
         }
-        const link = document.querySelector(`nav a[data-page="${id}"]`);
+        const link = document.querySelector('nav a[data-page="' + id + '"]');
         if (link) link.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }

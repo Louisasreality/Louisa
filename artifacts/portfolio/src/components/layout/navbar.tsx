@@ -7,7 +7,7 @@ export function Navbar() {
   const links = [
     { href: "/", label: "Home" },
     { href: "/about", label: "About Me" },
-    { href: "/music", label: "Music" },
+    { href: "/music", label: "Anime" },
     { href: "/contact", label: "Contact" },
   ];
 

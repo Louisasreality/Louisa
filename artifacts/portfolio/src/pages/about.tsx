@@ -16,7 +16,6 @@ export default function About() {
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border-8 border-white shadow-xl bg-pink-50">
-            {/* Placeholder for an image - using CSS to create a soft placeholder */}
             <div className="absolute inset-0 bg-gradient-to-tr from-pink-100 to-white flex items-center justify-center">
               <span className="font-serif text-pink-300 italic text-xl">self portrait</span>
             </div>
@@ -24,20 +23,24 @@ export default function About() {
           
           <div className="space-y-6 text-muted-foreground leading-relaxed">
             <p>
-              Hi there, I'm so glad you found your way here. This space is a little collection of everything that makes my heart feel full.
+              Hi, I'm <span className="font-medium text-foreground">Louisa</span> — 16 years old and so glad you found your way here. This little corner of the internet is a collection of everything that makes my heart feel full.
             </p>
             <p>
-              I spend most of my days surrounded by soft blankets, sipping on floral teas, and collecting small, beautiful things that bring me joy — like Sonny Angels, vintage ribbons, and delicate stationery.
+              I was born on <span className="font-medium text-foreground">November 23rd</span>, which I think perfectly explains why I love cozy things — blankets, warm drinks, and soft afternoons.
             </p>
             <p>
-              My aesthetic is somewhere between a sunny spring morning and a cozy bedroom lit only by fairy lights. I believe in romanticizing the everyday, finding magic in the mundane, and wearing pink no matter the season.
+              Speaking of warm drinks, I am absolutely obsessed with matcha. Yes, I know — not everyone gets it. People always have opinions about it, but honestly? It's earthy, it's calming, and I will never stop. The matcha girlies understand.
+            </p>
+            <p>
+              My aesthetic lives somewhere between a sunny spring morning and a bedroom lit only by fairy lights. I collect Sonny Angels, press flowers, and tie ribbons on anything that will let me.
             </p>
             <div className="pt-4 space-y-2">
               <h3 className="font-serif text-foreground text-xl">Current loves:</h3>
               <ul className="list-disc pl-5 space-y-1 text-sm">
-                <li>Matcha lattes with honey</li>
+                <li>Matcha (judge me, I dare you)</li>
+                <li>Sonny Angel figurines</li>
                 <li>Pressed flowers</li>
-                <li>Overcast afternoons</li>
+                <li>Overcast November afternoons</li>
                 <li>Ribbons tied on everything</li>
               </ul>
             </div>
