@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "zsg3BGfeM_VTOvd29J6ws"
+uri = "file://portfolio-github-pages.zip"
+type = "unspecified"
+title = "portfolio — index.html (GitHub Pages)"
